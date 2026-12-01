@@ -19,7 +19,7 @@ cd CircuitVerse
 #### Dependencies
 > Installation guide links have been added to each dependency
 - [Git](https://git-scm.com/download/win) - using a GUI such as [SourceTree](https://www.sourcetreeapp.com/) or [GitHub Desktop](https://desktop.github.com/) can help
-- [Ruby 3.2.1](https://www.ruby-lang.org/en/) (Install from this [link](https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.2.1-1/rubyinstaller-devkit-3.2.1-1-x64.exe))
+- [Ruby 4.0](https://www.ruby-lang.org/en/) (Install from [RubyInstaller Downloads](https://rubyinstaller.org/downloads/) or run `winget install RubyInstallerTeam.RubyWithDevKit.4.0`; Ruby `>= 3.3` is required)
     > During installation, you will be prompted to install MSYS2 & MINGW. Make sure to install those. 
 - Redis 7.0 (at least)
     > Note : Redis 7.0 is not officially supported on Windows. Please note that any suggestions for unofficial software are provided solely for informational purposes, and their use is at your own risk.
@@ -47,6 +47,7 @@ cd CircuitVerse
 
 1. Install Ruby bundler : `gem install bundler`
 2. Install Ruby dependencies: `bundle install`
+     * **Note:** On native Windows, if `rugged` (from the `test` group) fails to build with CMake, set `CMAKE_GENERATOR="Unix Makefiles"` (in PowerShell: `$env:CMAKE_GENERATOR = "Unix Makefiles"`) or skip the `test` group with `bundle config set --local without "test production"`. Note also that `stackprof` relies on POSIX signals and is not supported natively on Windows.
 3. Install Yarn dependencies: `yarn`
 4. Configure your PostgreSQL database in `config/database.yml` (copy `config/database.example.yml` to create the configuration file): 
      * **Windows (Command Prompt):** `copy config\database.example.yml config\database.yml`
@@ -61,6 +62,7 @@ cd CircuitVerse
      openssl genrsa -out ./config/private.pem 2048
      openssl rsa -in ./config/private.pem -outform PEM -pubout -out ./config/public.pem
      ```
-10. Run `bin/dev` to run application server, background job queue and asset compiler
+10. Run `./bin/dev` in **Git Bash** to start the application server, background job queue, and asset compiler.
+     * **Note:** `bin/dev` is a Bash script and `Procfile.dev` expects `mailcatcher`. In PowerShell, you can instead run the services individually (`bundle exec rails server`, `yarn build:js --watch`, `yarn build:css:compile --watch`, and `bundle exec sidekiq`).
 
 Navigate to `localhost:3000` in your web browser to access the website.
